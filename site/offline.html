@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#006b61">
+  <title>暂时离线 · 郑大期末自习室</title>
+  <!-- 未缓存的地址可能位于任意子路径；本页样式与返回链接必须自包含。 -->
+  <style>
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body { margin: 0; background: #f2f5f3; color: #16363b; font: 16px/1.7 "Microsoft YaHei", system-ui, sans-serif; }
+    .offline-card { max-width: 640px; margin: 12vh auto; padding: 32px; border: 1px solid #dbe5e1; border-radius: 22px; background: #fff; }
+    .offline-card .eyebrow { margin: 0 0 6px; color: #006b61; font-size: 13px; font-weight: 800; letter-spacing: .12em; }
+    .offline-card h1 { margin: 0 0 12px; font-size: 24px; line-height: 1.4; }
+    .offline-card p { margin: 0; color: #526b71; }
+    .offline-card a { display: inline-block; margin-top: 16px; color: #006b61; font-weight: 800; text-decoration: none; border-bottom: 1px solid currentColor; }
+    @media (max-width: 680px) { .offline-card { margin: 8vh 18px; padding: 24px; } }
+  </style>
+</head>
+<body>
+  <main class="offline-card">
+    <p class="eyebrow">离线提示</p>
+    <h1>这个科目还没有离线缓存</h1>
+    <p>请先联网打开一次该科目，之后就能在没有网络时继续刷题。已经在线打开过的科目不受影响。</p>
+    <a id="home-link" href="./">返回首页</a>
+  </main>
+  <script>
+    // 本页作为离线备用内容返回时，地址栏仍是原请求路径。
+    // 用 Service Worker 的脚本地址计算站点根路径，避免“返回首页”又回到当前路径。
+    (function () {
+      var link = document.getElementById('home-link');
+      var controller = navigator.serviceWorker && navigator.serviceWorker.controller;
+      if (link && controller && controller.scriptURL) {
+        link.href = new URL('./', controller.scriptURL).href;
+      }
+    })();
+  </script>
+</body>
+</html>
