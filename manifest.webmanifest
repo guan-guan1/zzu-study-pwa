@@ -1,0 +1,22 @@
+{
+  "name": "郑大期末自习室",
+  "short_name": "郑大自习室",
+  "description": "毛概与中国近现代史纲要刷题，记录保存在当前浏览器。",
+  "lang": "zh-CN",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f2f5f3",
+  "theme_color": "#006b61",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "毛概刷题", "short_name": "毛概", "url": "./maogai/" },
+    { "name": "近现代史刷题", "short_name": "纲要", "url": "./jindai/" }
+  ]
+}

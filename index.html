@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#006b61">
+  <meta name="description" content="郑大期末自习室：毛概与中国近现代史纲要刷题，记录保存在当前浏览器。">
+  <title>郑大期末自习室</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./assets/home.css">
+  <script src="./assets/shared.js"></script>
+</head>
+<body>
+  <header class="home-header home-shell">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">郑</span>郑大期末自习室</div>
+    <button class="install-button" id="install-button" type="button" hidden>安装到桌面</button>
+  </header>
+
+  <main class="home-shell">
+    <section class="hero">
+      <p class="eyebrow">同一设备 · 同一浏览器 · 长期保存</p>
+      <h1>期末刷题，记录不再一刷新就没</h1>
+      <p>两门课各自保留刷题进度、错题本与已练记录。装到桌面后可以像普通应用一样打开，打开过一次的科目断网也能继续用。</p>
+    </section>
+
+    <section class="subject-grid" aria-label="选择科目">
+      <article class="subject-card">
+        <span class="subject-tag">毛概</span>
+        <h2>毛泽东思想和中国特色社会主义理论体系概论</h2>
+        <p>选择题、真题、错题重练和简答题速背。</p>
+        <dl class="metrics">
+          <div><dt>已练题数</dt><dd id="maogai-seen">—</dd></div>
+          <div><dt>错题本</dt><dd id="maogai-wrong">—</dd></div>
+        </dl>
+        <a class="enter-button" href="./maogai/">进入毛概 <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="subject-card">
+        <span class="subject-tag">纲要</span>
+        <h2>中国近现代史纲要</h2>
+        <p>纲要题库、真题练习、错题本和知识点背诵。</p>
+        <dl class="metrics">
+          <div><dt>已练题数</dt><dd id="jindai-seen">—</dd></div>
+          <div><dt>错题本</dt><dd id="jindai-wrong">—</dd></div>
+        </dl>
+        <a class="enter-button" href="./jindai/">进入中国近现代史纲要 <span aria-hidden="true">→</span></a>
+      </article>
+    </section>
+
+    <section class="usage" aria-label="使用说明">
+      <section>
+        <h3>记录保存在哪里？</h3>
+        <p>只保存在这台设备的当前浏览器，不上传服务器。刷新、关闭标签页或重开浏览器后仍可继续。清除网站数据、使用无痕模式或换浏览器则不会保留。</p>
+      </section>
+      <section>
+        <h3>换设备前先备份</h3>
+        <p>进入对应科目，点页面顶部的“导出记录”保存 JSON 文件；在新设备打开同一科目后点“导入记录”。两科要分别导出、分别导入。</p>
+      </section>
+      <section>
+        <h3>怎样装到桌面？</h3>
+        <p>在 Chrome 或 Edge 地址栏点击安装图标，也可以打开浏览器菜单选择“安装应用 / 添加到主屏幕”。iPhone 可在分享菜单选择“添加到主屏幕”。</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="home-footer home-shell">个人复习用 · 纯静态网页，无账号、无云同步 · 题目仅供复习参考</footer>
+
+  <script>
+    (function () {
+      var installButton = document.getElementById('install-button');
+      var store = window.StudyStore;
+      var subjects = [
+        { key: 'zzu-maogai-2026-v1', prefix: 'maogai' },
+        { key: 'zzu-jindai-2026-v1', prefix: 'jindai' }
+      ];
+
+      function renderSummaries() {
+        subjects.forEach(function (subject) {
+          var seen = document.getElementById(subject.prefix + '-seen');
+          var wrong = document.getElementById(subject.prefix + '-wrong');
+          if (!seen || !wrong || !store) return;
+          var summary = store.getSummary(subject.key);
+          if (!summary.available) {
+            seen.textContent = '读取失败';
+            wrong.textContent = '读取失败';
+            seen.classList.add('summary-error');
+            wrong.classList.add('summary-error');
+          } else if (summary.invalid) {
+            seen.textContent = '需处理';
+            wrong.textContent = '需处理';
+            seen.classList.add('summary-error');
+            wrong.classList.add('summary-error');
+          } else {
+            seen.textContent = summary.seen;
+            wrong.textContent = summary.wrong;
+          }
+        });
+      }
+
+      if (store) renderSummaries();
+
+      window.addEventListener('pageshow', renderSummaries);
+      window.addEventListener('study-install-available', function () {
+        installButton.hidden = false;
+      });
+      window.addEventListener('study-installed', function () {
+        installButton.hidden = true;
+      });
+      installButton.addEventListener('click', async function () {
+        if (!store) return;
+        var outcome = await store.promptInstall();
+        if (outcome === 'accepted') installButton.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>
